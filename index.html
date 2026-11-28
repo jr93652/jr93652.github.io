@@ -112,9 +112,9 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
   <div class="panel" aria-labelledby="addTitle" style="display:none;position:relative" id="additemthing">
     <h2 id="addTitle">Add an item<span class="zh">添加商品</span></h2>
     <div>
-      <label for="name">Item name<span class="zh">商品名称</span></label>
+      <label for="name">Item<span class="zh">商品</span></label>
       <input type="text" id="name" placeholder="Linen overshirt" maxlength="60">
-      <label for="zhname">Chinese name (optional)<span class="zh">中文名称（可选）</span></label>
+      <label for="zhname">Chinese item (optional)<span class="zh">中文（可选）</span></label>
       <input type="text" id="zhname" placeholder="亚麻衬衫外套" maxlength="40">
       <div class="row">
         <div><label for="price">Price (USD)<span class="zh">价格（美元）</span></label><input type="number" id="price" min="0" step="0.01" placeholder="64.00"></div>
@@ -137,6 +137,9 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     
   </div>
  
+<footer>
+Not a real storefront.
+</footer>
 </main>
 
 <dialog id="bagDlg">
@@ -502,7 +505,7 @@ $("photo").addEventListener("change",function(e){
 
 $("addItem").onclick=function(){
   var name=$("name").value.trim(),price=parseFloat($("price").value);
-  if(!name){$("err").innerHTML="Enter an item name.<span class=\"zh\">请输入商品名称。</span>";$("name").focus();return}
+  if(!name){$("err").innerHTML="Enter an item.<span class=\"zh\">请输入商品。</span>";$("name").focus();return}
   if(isNaN(price)||price<0){$("err").innerHTML="Enter a price of $0 or more.<span class=\"zh\">请输入不小于 $0 的价格。</span>";$("price").focus();return}
   $("err").textContent="";
   var sz=Array.prototype.map.call(document.querySelectorAll("#sizes input:checked"),function(x){return x.value});
