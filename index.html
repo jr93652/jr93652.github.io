@@ -7,27 +7,44 @@
 <link rel="icon" type="image/x-icon" href="https://i.ibb.co/W4xbZzhY/hobo2.png">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef0f3;--surface:#fff;--ink:#141b2d;--muted:#5d6678;--line:#d5d9e1;--accent:#2b4eff;--accent-ink:#fff;--danger:#c0352b;
+:root{--gr:#007b0c;--bg:#eef0f3;--surface:#fff;--ink:#141b2d;--dark:#bec4d2;--muted:#5d6678;--line:#d5d9e1;--accent:#2b4eff;--accent-ink:#fff;--danger:#c0352b;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--surface:#1a2133;--ink:#eef0f6;--muted:#9aa3b8;--line:#2c3550;--accent:#7b93ff;--accent-ink:#0f1420;--danger:#ff7b70}}
+/*@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--surface:#1a2133;--ink:#eef0f6;--muted:#9aa3b8;--line:#2c3550;--accent:#7b93ff;--accent-ink:#0f1420;--danger:#ff7b70}}
+*/
 :root[data-theme="dark"]{--bg:#0f1420;--surface:#1a2133;--ink:#eef0f6;--muted:#9aa3b8;--line:#2c3550;--accent:#7b93ff;--accent-ink:#0f1420;--danger:#ff7b70}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.5}
 .zh{display:block;font-size:.82em;font-weight:400;letter-spacing:0;opacity:.72}
-.sub{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1rem,3vw,1.5rem);font-weight:500;color:var(--muted);margin-top:0px}
+.zh[aria-pressed=true]{display:block;font-size:.82em;font-weight:700;letter-spacing:0;opacity:.72}
+
+.sub{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(0.1em,0.1em,0.1em);font-weight:500;color:var(--muted);margin-top:0px}
 .hint{font-size:.78rem;color:var(--muted);margin:10px 0 0}
-h1,h2,h3{font-family:"Bricolage Grotesque","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;margin:0;line-height:1.05}
+h1,h2,h3{font-size:1.5rem;font-family:"Bricolage Grotesque","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;margin:0;line-height:1.05}
+h13{font-family:"Bricolage Grotesque","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;margin:0;line-height:1.05;font-size: 0.3em;font-weight: 300;}
+
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-header{background-color:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:28px clamp(16px,4vw,48px) 12px;flex-wrap:wrap}
+header{height:75px;background-color:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:15px 15px 12px;flex-wrap:wrap}
 footer{padding-left: 30px;padding-bottom:20px}
-h1{font-size:clamp(2.6rem,9vw,5.5rem);font-weight:800;letter-spacing:-.04em}
+h1{font-size:clamp(3rem,3vw,3rem);font-weight:800;letter-spacing:-.04em}
 header p{margin:6px 0 0;color:var(--muted);max-width:34ch}
-.bagbtn{text-align:center;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer}
-.admin{text-align:center;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer}
-main{display:grid;grid-template-rows:auto 1fr;gap:28px;padding:16px clamp(16px,4vw,16px) 16px;align-items:start;grid-auto-flow:column}
-section{display:grid;grid-template-columns:auto 80% 10%;gap:28px;padding:16px clamp(16px,4vw,48px) 56px;align-items:start;grid-auto-flow:row}
+.bagbtn{background-color:var(--gr);width:85px;font-size:12px;height:50px;text-align:center;background:var(--bg);color:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0px;font-weight:700;cursor:pointer}
+.admin{width:85px;font-size:12px;height:50px;text-align:center;background:var(--bg);color:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0px;font-weight:700;cursor:pointer}
+.bagbtn2{transition:height 0.5s ease, width 0.5s ease;background-color:var(--ink);width:0px;font-size:12px;height:0px;text-align:center;background:var(--bg);color:var(--surface);border:0px solid var(--line);border-radius:999px;padding:0px;font-weight:700;cursor:pointer}
+.admin2{transition:height 0.5s ease, width 0.5s ease;width:0px;font-size:12px;height:0px;text-align:center;background:var(--ink);color:var(--ink);border:0px solid var(--line);border-radius:999px;padding:0px;font-weight:600;cursor:pointer}
+.admin:hover .admin2 {
+  width:83px;
+  height:48px;
+}
+
+.bagbtn:hover .bagbtn2 {
+  width:83px;
+  height:48px;
+}
+
+main{display:grid;grid-template-rows:auto 1fr;gap:28px;padding:16px 8px 16px;align-items:start;grid-auto-flow:column}
+section{display:grid;grid-template-columns:auto 80% 10%;gap:28px;padding:16px 8px 56px;align-items:start;grid-auto-flow:row}
 h7{display:grid;gap:8px;padding:8px clamp(8px,4vw,8px) 8px;align-items:center;grid-auto-flow:row}
 h8{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:28px clamp(16px,4vw,48px) 12px;flex-wrap:wrap}
 h9{display: block; margin-left: auto; margin-right: 0;}
@@ -55,9 +72,9 @@ input[type=file]{font-size:.85rem;width:100%}
 .primary{width:100%;margin-top:18px;padding:12px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer}
 .err{color:var(--danger);font-size:.85rem;min-height:1.2em;margin:8px 0 0}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;flex-direction:column}
-.bar2{display:flex;flex-wrap:wrap;flex-direction:column}
+.bar2{display:flex;flex-wrap:wrap;flex-direction:column;font-size:100px}
 .chip{padding:7px 14px;border:1px solid var(--line);background:var(--surface);border-radius:999px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--surface);color:var(--ink);border:2px solid var(--ink);font-weight: bold;}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,0.5fr));gap:18px;overflow-x: hidden; overflow-y: auto;}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,0.5fr));gap:18px;overflow-x: hidden; overflow-y: auto;}
 
@@ -91,21 +108,34 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </head>
 <body>
 <header>
-  <div style="display: flex; align-items: left; gap: 16px;">
-    <img src="https://i.ibb.co/W4xbZzhY/hobo2.png" alt="Logo" width="100" height="100">
-    <div class="bar2"><h1>流浪店</h1><div class="sub">Wandering Trader</div></div>
+  <div style="display: flex; align-items: left; gap: 8px;height: 80px;">
+    <img src="hobo2.png" alt="Logo" width="45" height="45">
+    <div class="bar2">
+      <h13 >流浪店</h13><div class="sub">Wandering Trader</div>
+    </div>
     <!--p>Hobos are stylish too.<span class="zh">原来流浪汉也很有型。</span></p-->
   </div>
-  <div>
-  <button class="bagbtn" id="bagBtn" type="button">Bag (0)</button>
-  <button class="admin" id="adminportal" type="button">Admin<span class="zh">管理员</span></button>
+  <div style="height:75px;display:grid;grid-auto-flow: column;">
+    <button class="bagbtn" id="bagBtn" type="button" style="background-color:var(--gr);place-items:center;display:inline-grid;align-items:center;justify-content:center">
+      <div style="grid-area:1/1;z-index: 5;">
+        <span id="spanspan">Bag (0)</span>
+      </div> 
+      <article class="bagbtn2" id="bagBtn" style="background-color:var(--ink);align-items:center;justify-content:center;grid-area:1/1;z-index: 1;"></article>
+    </button>
+    <button class="admin" id="adminportal" type="button" style="background-color:var(--gr);place-items: center;display:inline-grid;align-items:center;justify-content:center">
+      <div style="grid-area:1/1;z-index: 5;">
+        <span>Admin<span class="zh">管理员</span></span>
+        
+      </div> 
+      <article class="admin2" id="adminhover" style="align-items:center;justify-content:center;grid-area:1/1;z-index: 1;"></article>
+    </button>
   </div>
 </header>
 
 <main>
   <section aria-label="Shop 商店" style="position:relative">
     <main>
-    <div class="search"><input type="search" id="search" placeholder="Search items… 搜索商品…" aria-label="Search the catalog 搜索商品目录"></div>
+    <div class="search"><input type="search" id="search" placeholder="搜索商品…" aria-label="Search the catalog 搜索商品目录"></div>
     <div class="bar" id="filters" role="group" aria-label="Filter by category 按分类筛选"></div>
     </main>
     <h7 class="grid" id="grid"></h7>
@@ -384,7 +414,7 @@ $("sizes").innerHTML=SIZES.map(function(s){return '<label><input type="checkbox"
 
 function renderFilters(){
   $("filters").innerHTML=CATS.map(function(c){
-    return '<button type="button" class="chip" data-c="'+c+'" aria-pressed="'+(c===filter)+'">'+c+'<span class="zh">'+ZC[c]+'</span></button>'
+    return '<button type="button" class="chip" data-c="'+c+'" aria-pressed="'+(c===filter)+'">'+c+'<span class="zh"' + '" aria-pressed="'+(c===filter)+'">'+ZC[c]+'</span></button>'
   }).join("");
 }
 function render(){
@@ -418,7 +448,7 @@ function render(){
       '">Set sale<span class="zh">设置促销</span></button></div></div></article>';
   }).join(""):(q?'<div class="empty">No items match “'+esc(q)+'”.<span class="zh">没有找到匹配“'+esc(q)+'”的商品。</span></div>':'<div class="empty">Nothing in '+esc(filter)+' yet. Use the form to add your first item.<span class="zh">“'+ZC[filter]+'”暂无商品，请用表单添加第一件商品。</span></div>');
   
-  $("bagBtn").innerHTML="Bag ("+bag.length+')<span class="zh">购物袋（'+bag.length+"）</span>";
+  $("spanspan").innerHTML="Bag ("+bag.length+')<span class="zh">购物袋（'+bag.length+"）</span>";
 }
 function hrender(){
   renderFilters();
@@ -513,6 +543,15 @@ $("openhistory").onclick=function(){
   $("historylog").showModal();
   hrender();
 };
+// $("adminportal").addEventListener("mouseenter", () => {
+//   width:'1000px';
+// });
+
+// // Runs when the mouse leaves the element
+// $("adminportal").addEventListener("mouseleave", () => {
+//   $("adminhover").style.height = '50px';
+//   $("adminhover").style.width = '85px';
+// });
 $("closeBag").onclick=function(){$("bagDlg").close()};
 $("closeBag2").onclick=function(){$("adminlog").close()};
 $("closehistory").onclick=function(){$("historylog").close()};
