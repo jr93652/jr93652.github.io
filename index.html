@@ -7,7 +7,7 @@
 <link rel="icon" type="image/x-icon" href="https://i.ibb.co/W4xbZzhY/hobo2.png">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--gr:#007b0c;--bg:#eef0f3;--surface:#fff;--ink:#141b2d;--dark:#bec4d2;--muted:#5d6678;--line:#d5d9e1;--accent:#2b4eff;--accent-ink:#fff;--danger:#c0352b;
+:root{--lg:#FFFFFF;--gr:#007b0c;--bg:#eef0f3;--surface:#fff;--ink:#141b2d;--dark:#bec4d2;--muted:#5d6678;--line:#d5d9e1;--accent:#2b4eff;--accent-ink:#fff;--danger:#c0352b;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 /*@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--surface:#1a2133;--ink:#eef0f6;--muted:#9aa3b8;--line:#2c3550;--accent:#7b93ff;--accent-ink:#0f1420;--danger:#ff7b70}}
 */
@@ -23,16 +23,33 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans","PingF
 h1,h2,h3{font-size:1.5rem;font-family:"Bricolage Grotesque","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;margin:0;line-height:1.05}
 h13{font-family:"Bricolage Grotesque","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;margin:0;line-height:1.05;font-size: 0.3em;font-weight: 300;}
 
+/*canvas{height:50px;width:50px;border-radius: 1px; border-color: var(--line);background-color: var(--bg);}
+*/
+article{border:2px solid #333333;color:var(--ink)}
+.tingus{margin-top:30px;gap:8px;text-align:baseline;display:grid;width:90vw;height: 250px;border-radius: 20px;border:2px solid var(--line);color:var(--ink)}
+
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-header{height:75px;background-color:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:15px 15px 12px;flex-wrap:wrap}
+header{height:75px;background-color:var(--gr);border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:15px 15px 12px;flex-wrap:wrap}
 footer{padding-left: 30px;padding-bottom:20px}
 h1{font-size:clamp(3rem,3vw,3rem);font-weight:800;letter-spacing:-.04em}
 header p{margin:6px 0 0;color:var(--muted);max-width:34ch}
-.bagbtn{background-color:var(--gr);width:85px;font-size:12px;height:50px;text-align:center;background:var(--bg);color:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0px;font-weight:700;cursor:pointer}
-.admin{width:85px;font-size:12px;height:50px;text-align:center;background:var(--bg);color:var(--surface);border:1px solid var(--line);border-radius:999px;padding:0px;font-weight:700;cursor:pointer}
-.bagbtn2{transition:height 0.5s ease, width 0.5s ease;background-color:var(--ink);width:0px;font-size:12px;height:0px;text-align:center;background:var(--bg);color:var(--surface);border:0px solid var(--line);border-radius:999px;padding:0px;font-weight:700;cursor:pointer}
-.admin2{transition:height 0.5s ease, width 0.5s ease;width:0px;font-size:12px;height:0px;text-align:center;background:var(--ink);color:var(--ink);border:0px solid var(--line);border-radius:999px;padding:0px;font-weight:600;cursor:pointer}
+.bagbtn{background-color:var(--gr);width:85px;font-size:12px;height:50px;text-align:center;background:var(--bg);color:var(--surface);border:0px solid var(--line);border-radius:999px;padding:0px;font-weight:700;cursor:pointer}
+.admin{width:85px;font-size:12px;height:50px;text-align:center;background:var(--bg);color:var(--surface);border:0px solid var(--line);border-radius:999px;padding:0px;font-weight:700;cursor:pointer}
+.bagbtn2{transition:height 0.2s ease, width 0.2s ease;background-color:var(--ink);width:0px;font-size:12px;height:0px;text-align:center;background:var(--bg);color:var(--surface);border:0px solid var(--line);border-radius:999px;padding:0px;font-weight:700;cursor:pointer}
+.homebtn{width:85px;font-size:12px;height:50px;text-align:center;background:var(--bg);color:var(--surface);border:0px solid var(--line);border-radius:999px;padding:0px;font-weight:700;cursor:pointer}
+.homebtn2{transition:height 0.2s ease, width 0.2s ease;background-color:var(--ink);width:0px;font-size:12px;height:0px;text-align:center;background:var(--bg);color:var(--surface);border:0px solid var(--line);border-radius:999px;padding:0px;font-weight:700;cursor:pointer}
+.homechip{width:13px;font-size:8px;height:2px;text-align:center;background:var(--lg);color:var(--surface);border:0px solid var(--line);border-radius:999px;padding:0px;font-weight:700;cursor:pointer}
+
+.admin2{transition:height 0.2s ease, width 0.2s ease;width:0px;font-size:12px;height:0px;text-align:center;background:var(--ink);color:var(--ink);border:0px solid var(--line);border-radius:999px;padding:0px;font-weight:600;cursor:pointer}
+.starbtn{width:135px;font-size:12px;height:50px;text-align:center;background:var(--bg);color:var(--surface);border:0px solid var(--line);border-radius:999px;padding:0px;font-weight:700;cursor:pointer}
+.starbtn2{transition:height 0.2s ease, width 0.2s ease;width:0px;font-size:12px;height:0px;text-align:center;background:var(--ink);color:var(--ink);border:0px solid var(--line);border-radius:999px;padding:0px;font-weight:600;cursor:pointer}
+.abtbtn{width:85px;font-size:12px;height:50px;text-align:center;background:var(--bg);color:var(--surface);border:0px solid var(--line);border-radius:999px;padding:0px;font-weight:700;cursor:pointer}
+.abtbtn2{transition:height 0.2s ease, width 0.2s ease;background-color:var(--ink);width:0px;font-size:12px;height:0px;text-align:center;background:var(--bg);color:var(--surface);border:0px solid var(--line);border-radius:999px;padding:0px;font-weight:700;cursor:pointer}
+.abtbtn{width:85px;font-size:12px;height:50px;text-align:center;background:var(--bg);color:var(--surface);border:0px solid var(--line);border-radius:999px;padding:0px;font-weight:700;cursor:pointer}
+.abtbtn2{transition:height 0.2s ease, width 0.2s ease;background-color:var(--ink);width:0px;font-size:12px;height:0px;text-align:center;background:var(--bg);color:var(--surface);border:0px solid var(--line);border-radius:999px;padding:0px;font-weight:700;cursor:pointer}
+
+
 .admin:hover .admin2 {
   width:83px;
   height:48px;
@@ -43,7 +60,21 @@ header p{margin:6px 0 0;color:var(--muted);max-width:34ch}
   height:48px;
 }
 
-main{display:grid;grid-template-rows:auto 1fr;gap:28px;padding:16px 8px 16px;align-items:start;grid-auto-flow:column}
+.homebtn:hover .homebtn2 {
+  width:83px;
+  height:48px;
+}
+
+.starbtn:hover .starbtn2 {
+  width:133px;
+  height:48px;
+}
+
+.abtbtn:hover .abtbtn2 {
+  width:83px;
+  height:48px;
+}
+main{display:grid;grid-template-rows:auto 1fr;gap:28px;padding:16px 8px 16px;align-items:start;grid-auto-flow:column;justify-content: center;}
 section{display:grid;grid-template-columns:auto 80% 10%;gap:28px;padding:16px 8px 56px;align-items:start;grid-auto-flow:row}
 h7{display:grid;gap:8px;padding:8px clamp(8px,4vw,8px) 8px;align-items:center;grid-auto-flow:row}
 h8{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:28px clamp(16px,4vw,48px) 12px;flex-wrap:wrap}
@@ -75,21 +106,24 @@ input[type=file]{font-size:.85rem;width:100%}
 .bar2{display:flex;flex-wrap:wrap;flex-direction:column;font-size:100px}
 .chip{padding:7px 14px;border:1px solid var(--line);background:var(--surface);border-radius:999px;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--surface);color:var(--ink);border:2px solid var(--ink);font-weight: bold;}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,0.5fr));gap:18px;overflow-x: hidden; overflow-y: auto;}
+/*.grid{display:grid;grid-auto-flow:row;grid-template-columns:repeat(auto-fill);gap:18px;overflow-x: hidden; overflow-y: auto;}
+*/
+.grid{display:flex;flex-direction: row;}
+
 .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,0.5fr));gap:18px;overflow-x: hidden; overflow-y: auto;}
 
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column}
-.thumb{aspect-ratio:4/5;display:flex;align-items:flex-end;padding:12px;background-size:cover;background-position:center;position:relative}
+.card{height:160px;width:150px;background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column}
+.thumb{height:120px;width:150px;aspect-ratio:4/5;display:flex;align-items:flex-end;padding:12px;background-size:cover;background-position:center;position:relative}
 .thumb b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem;color:#fff;mix-blend-mode:difference;letter-spacing:-.02em}
 .del{position:absolute;top:8px;right:8px;border:0;border-radius:50%;width:30px;height:30px;background:var(--surface);cursor:pointer;font-size:1rem;line-height:1}
-.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.info h3{font-size:1.1rem}
-.meta{color:var(--muted);font-size:.85rem}
-.price{font-weight:700;margin-top:auto;padding-top:6px}
+.info{height:50px;width:150px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info h3{font-size:10px}
+.meta{color:var(--muted);font-size:0px}
+.price{font-weight:700;margin-top:auto;padding-top:6px;font-size:10px}
 .add{margin-top:8px;padding:9px;border:1px solid var(--ink);background:transparent;border-radius:8px;font-weight:700;cursor:pointer}
 .add:hover{background:var(--ink);color:var(--bg)}
 .search input{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);margin-bottom:12px}
-.badge{position:absolute;top:8px;left:8px;background:var(--danger);color:var(--bg);font-weight:700;font-size:.85rem;padding:3px 10px;border-radius:999px}
+.badge{position:absolute;top:8px;left:8px;background:var(--danger);color:var(--bg);font-weight:700;font-size:10px;padding:3px 10px;border-radius:999px}
 .old{opacity:.6;font-weight:400}
 .saleRow{display:flex;gap:6px;margin-top:8px}
 .saleRow input{width:70px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
@@ -109,23 +143,53 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <body>
 <header>
   <div style="display: flex; align-items: left; gap: 8px;height: 80px;">
-    <img src="hobo2.png" alt="Logo" width="45" height="45">
+    <img src="hobo4.png" alt="Logo" width="45" height="45">
     <div class="bar2">
-      <h13 >流浪店</h13><div class="sub">Wandering Trader</div>
+      <h13 style="color:var(--surface)">流浪店</h13>
+      <div class="sub" style="color:var(--surface)">Wandering Trader</div>
     </div>
+    <button class="homebtn" id="homebtn" type="button" style="background-color:var(--gr);justify-items: center;">
+      <div style="border-radius:999px;background-color:var(--gr);place-items:center;display:inline-grid;align-items:center;justify-content:center">
+        <div style="grid-area:1/1;z-index: 5;display: grid;">
+          <img src="./home.png" height="30px" width="30px" style="grid-area:1/2">
+          <span style="grid-area:1/4">Home<span class="zh">首页</span></span>  
+        </div> 
+        <article class="homebtn2" id="homebtn" style="background-color:var(--ink);justify-content:center;grid-area:1/1;z-index: 1;"></article>
+        <article class="homechip" style="margin-top:38px;align-items:end;justify-content:center;grid-area:1/1;z-index: 6;"></article>
+        
+      </div>
+
+      
+    </button>
+    
+    <button class="starbtn" id="starbtn" type="button" style="background-color:var(--gr);place-items:center;display:inline-grid;align-items:center;justify-content:center">
+      <div style="grid-area:1/1;z-index: 5;display: grid;">
+        <img src="./like.png" height="30px" width="30px" style="grid-area:1/2">
+        <span style="grid-area:1/4">Best-Selling<span class="zh">畅销</span></span>  
+      </div> 
+      <article class="starbtn2" id="starbtn" style="background-color:var(--ink);align-items:center;justify-content:center;grid-area:1/1;z-index: 1;"></article>
+    </button>
+    <button class="abtbtn" id="abtbtn" type="button" style="background-color:var(--gr);place-items:center;display:inline-grid;align-items:center;justify-content:center">
+      <div style="grid-area:1/1;z-index: 5;display: grid;">
+        <img src="./admin.png" height="30px" width="30px" style="grid-area:1/2">
+        <span style="grid-area:1/4">About<span class="zh">我们</span></span>  
+      </div> 
+      <article class="abtbtn2" id="abtbtn" style="background-color:var(--ink);align-items:center;justify-content:center;grid-area:1/1;z-index: 1;"></article>
+    </button>
     <!--p>Hobos are stylish too.<span class="zh">原来流浪汉也很有型。</span></p-->
   </div>
   <div style="height:75px;display:grid;grid-auto-flow: column;">
     <button class="bagbtn" id="bagBtn" type="button" style="background-color:var(--gr);place-items:center;display:inline-grid;align-items:center;justify-content:center">
-      <div style="grid-area:1/1;z-index: 5;">
-        <span id="spanspan">Bag (0)</span>
+      <div style="grid-area:1/1;z-index: 5;display: grid;">
+        <img src="./bag.png" height="30px" width="30px" style="grid-area:1/2">
+        <span id="spanspan" style="grid-area:1/4">Bag (0)</span>
       </div> 
       <article class="bagbtn2" id="bagBtn" style="background-color:var(--ink);align-items:center;justify-content:center;grid-area:1/1;z-index: 1;"></article>
     </button>
     <button class="admin" id="adminportal" type="button" style="background-color:var(--gr);place-items: center;display:inline-grid;align-items:center;justify-content:center">
-      <div style="grid-area:1/1;z-index: 5;">
-        <span>Admin<span class="zh">管理员</span></span>
-        
+      <div style="grid-area:1/1;z-index: 5;display: grid;">
+        <img src="./admin.png" height="30px" width="30px" style="grid-area:1/2">
+        <span style="grid-area:1/4">Admin<span class="zh">管理员</span></span>  
       </div> 
       <article class="admin2" id="adminhover" style="align-items:center;justify-content:center;grid-area:1/1;z-index: 1;"></article>
     </button>
@@ -133,41 +197,11 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </header>
 
 <main>
-  <section aria-label="Shop 商店" style="position:relative">
-    <main>
-    <div class="search"><input type="search" id="search" placeholder="搜索商品…" aria-label="Search the catalog 搜索商品目录"></div>
-    <div class="bar" id="filters" role="group" aria-label="Filter by category 按分类筛选"></div>
-    </main>
-    <h7 class="grid" id="grid"></h7>
-  </section>
-  <div class="panel" aria-labelledby="addTitle" style="display:none;position:relative" id="additemthing">
-    <h2 id="addTitle">Add an item<span class="zh">添加商品</span></h2>
-    <div>
-      <label for="name">Item<span class="zh">商品</span></label>
-      <input type="text" id="name" placeholder="Linen overshirt" maxlength="60">
-      <label for="zhname">Chinese item (optional)<span class="zh">中文（可选）</span></label>
-      <input type="text" id="zhname" placeholder="亚麻衬衫外套" maxlength="40">
-      <div class="row">
-        <div><label for="price">Price (USD)<span class="zh">价格（美元）</span></label><input type="number" id="price" min="0" step="0.01" placeholder="64.00"></div>
-        <div><label for="cat">Category<span class="zh">分类</span></label>
-          <select id="cat"><option value="Tops">Tops / 上衣</option><option value="Bottoms">Bottoms / 裤装</option><option value="Outerwear">Outerwear / 外套</option><option value="Shoes">Shoes / 鞋履</option><option value="Accessories">Accessories / 配饰</option></select></div>
-      </div>
-      <label>Sizes<span class="zh">尺码</span></label>
-      <div class="sizes" id="sizes"></div>
-      <label for="disc">Discount % (optional)<span class="zh">折扣百分比（可选）</span></label>
-      <input type="number" id="disc" min="0" max="90" step="1" placeholder="20">
-      <div class="row" style="align-items:end">
-        <div style="flex:0 0 auto"><label for="color">Color<span class="zh">颜色</span></label><input type="color" id="color" value="#2b4eff"></div>
-        <div><label for="photo">Photo (optional)<span class="zh">照片（可选）</span></label><input type="file" id="photo" accept="image/*"></div>
-      </div>
-      <button class="primary" id="addItem" type="button">Add to shop<span class="zh">上架商品</span></button>
-      <p class="err" id="err" role="alert"></p>
-      <p class="hint">Yuan shown at ¥6.67 = $1.<span class="zh">人民币按 ¥6.67 = $1 换算。</span></p>
-      <button class="primary" id="openhistory" type="button">History<span class="zh">did you accidentally delete something and want it back?</span></button>
-    </div>
-    
-  </div>
- 
+  <article class="tingus" style="padding:8px 30px">
+    <span style="font-weight: 1000;">LIGHTNING DEALS</span>
+    <grid id="grid" style="align-items: end;padding-top:150px;flex-direction: column;width:200px;height:82vw;transform: rotate(-90deg) translateY(-200px);transform-origin:right top;display:flex;flex-wrap:nowrap;overflow-x: visible;overflow-y:auto;scrollbar-width: none;">
+    </grid>
+  </article>
 
 </main>
 
@@ -404,30 +438,42 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast(
 var $=function(id){return document.getElementById(id)};
 function money(n){return "$"+Number(n).toFixed(2)}
 function eff(i){return i.sale?i.price*(1-i.sale/100):i.price}
-function priceHtml(i){return i.sale?'<span class="price"><s class="old">'+money(i.price)+"</s> "+money(eff(i))+'<span class="zh"><s class="old">'+cny(i.price)+"</s> "+cny(eff(i))+"</span></span>":'<span class="price">'+money(i.price)+'<span class="zh">'+cny(i.price)+"</span></span>"}
+function priceHtml(i){
+  return i.sale?'<span class="price"><s class="old">'+
+    money(i.price)+
+    "</s> "+
+    money(eff(i))+
+    '<span class="zh"><s class="old">'+
+    cny(i.price)+
+    "</s> "+cny(eff(i))+
+    "</span></span>":'<span class="price">'+
+    money(i.price)+
+    '<span class="zh">'+
+    cny(i.price)+
+    "</span></span>"
+}
 function cny(n){return "¥"+(Number(n)*RATE).toFixed(2)}
 function zs(a){return a.map(function(x){return x==="One size"?"均码":x}).join(", ")}
 function toast(m,z){var t=$("toast");t.innerHTML=esc(m)+(z?'<span class="zh">'+esc(z)+"</span>":"");t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("on")},2000)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
-$("sizes").innerHTML=SIZES.map(function(s){return '<label><input type="checkbox" value="'+s+'"><span>'+s+(s==="One size"?'<span class="zh">均码</span>':'')+'</span></label>'}).join("");
-
 function renderFilters(){
-  $("filters").innerHTML=CATS.map(function(c){
-    return '<button type="button" class="chip" data-c="'+c+'" aria-pressed="'+(c===filter)+'">'+c+'<span class="zh"' + '" aria-pressed="'+(c===filter)+'">'+ZC[c]+'</span></button>'
-  }).join("");
+
 }
 function render(){
   renderFilters();
 
-  var qq=q.toLowerCase();var list=items.filter(function(i){return (filter==="All"||i.cat===filter)&&(!qq||[i.name,i.zh||"",i.cat,ZC[i.cat]].join(" ").toLowerCase().indexOf(qq)>-1)});
+  var qq=q.toLowerCase();var list=items.filter(function(i){
+    return (filter==="All"||i.cat===filter)&&(!qq||[i.name,i.zh||"",i.cat,ZC[i.cat]].join(" ").toLowerCase().indexOf(qq)>-1)
+  });
+  list = list.filter(i => i.sale>0);
   const buddy = identified == 0 ? '<button class="del" type="button" style="display:none" id="deletionbutton" data-del="' : '<button class="del" type="button" style="display:inline" id="deletionbutton" data-del="'
 
   const buddy2 = '<button class="del" type="button" style="display:inline" id="deletionbutton" data-del="'
   $("grid").innerHTML=""
   $("grid").innerHTML=list.length?list.map(function(i){
     var bg=i.photo?'background-image:url('+i.photo+')':'background:'+esc(i.color);
-    return '<article class="card"><div class="thumb" style="'+bg+'">'+(i.photo?'':'<b>'+esc(i.name.charAt(0).toUpperCase())+'</b>')+
+    return '<article class="card" style="transform: rotate(90deg);transform-origin:right top;"><div class="thumb" style="border-radius:14px;'+bg+'">'+(i.photo?'':'<b>'+esc(i.name.charAt(0).toUpperCase())+'</b>')+
       (i.sale?'<span class="badge">-'+i.sale+'%</span>':'')+
       buddy+
 //      'identified === 0 ? <button class="del" type="button" style="display:none" id="deletionbutton" data-del=" : <button class="del" type="button" style="display:inline" id="deletionbutton" data-del="'+
@@ -438,9 +484,7 @@ function render(){
       '<span class="zh">'+ZC[i.cat]+' · '+zs(i.sizes.length?i.sizes:["One size"])+
       '</span></span>'+
       priceHtml(i)+
-      '<button class="add" type="button" data-add="'+
-      i.id+
-      '">Add to bag<span class="zh">加入购物袋</span></button><div class="saleRow" id = "salerow" style="display:none"><input type="number" min="0" max="90" placeholder="% off" aria-label="Discount percent 折扣百分比" data-s="' +
+      '<div class="saleRow" id = "salerow" style="display:none"><input type="number" min="0" max="90" placeholder="% off" aria-label="Discount percent 折扣百分比" data-s="' +
 //      '">Add to bag<span class="zh">加入购物袋</span></button><div class="saleRow" id = "salerow" style="display:none"><input type="number" min="0" max="90" placeholder="% off" aria-label="Discount percent 折扣百分比" data-s="'+
       i.id+
       '"><button type="button" class="add" data-setsale="'+
@@ -448,47 +492,14 @@ function render(){
       '">Set sale<span class="zh">设置促销</span></button></div></div></article>';
   }).join(""):(q?'<div class="empty">No items match “'+esc(q)+'”.<span class="zh">没有找到匹配“'+esc(q)+'”的商品。</span></div>':'<div class="empty">Nothing in '+esc(filter)+' yet. Use the form to add your first item.<span class="zh">“'+ZC[filter]+'”暂无商品，请用表单添加第一件商品。</span></div>');
   
-  $("spanspan").innerHTML="Bag ("+bag.length+')<span class="zh">购物袋（'+bag.length+"）</span>";
+   $("spanspan").innerHTML="Bag ("+bag.length+')<span class="zh">购物袋（'+bag.length+"）</span>";
 }
-function hrender(){
-  renderFilters();
-  var qq=q.toLowerCase();var list=hitems
-  $("hgrid").innerHTML=""
-  $("hgrid").innerHTML=list.length?list.map(function(i){
-    var bg=i.photo?'background-image:url('+i.photo+')':'background:'+esc(i.color);
-    return '<article class="card"><div class="thumb" style="'+bg+'">'+(i.photo?'':'<b>'+esc(i.name.charAt(0).toUpperCase())+'</b>')+
-      (i.sale?'<span class="badge">-'+i.sale+'%</span>':'')+
-//      'identified === 0 ? <button class="del" type="button" style="display:none" id="deletionbutton" data-del=" : <button class="del" type="button" style="display:inline" id="deletionbutton" data-del="'+
-//      '<button class="del" type="button" style="display:inline" id="deletionbutton" data-del="'+
-      '</div>'+
-      '<div class="info"><h3>'+esc(i.name)+(i.zh?'<span class="zh">'+esc(i.zh)+'</span>':'')+
-      '</h3><span class="meta">'+esc(i.cat)+' · '+esc(i.sizes.join(", ")||"One size")+
-      '<span class="zh">'+ZC[i.cat]+' · '+zs(i.sizes.length?i.sizes:["One size"])+
-      '</span></span>'+
-      priceHtml(i)+
-      '<button class="add" type="button" data-add="'+
-      i.id+
-//      'identified === 0 ? ">Add to bag<span class="zh">加入购物袋</span></button><div class="saleRow" id = "salerow" style="display:none"><input type="number" min="0" max="90" placeholder="% off" aria-label="Discount percent 折扣百分比" data-s=" : ">Add to bag<span class="zh">加入购物袋</span></button><div class="saleRow" id = "salerow" style="display:inline"><input type="number" min="0" max="90" placeholder="% off" aria-label="Discount percent 折扣百分比" data-s="' +
-      '">Bring Back</button><div class="saleRow" id = "salerow" style="display:none"><input type="number" min="0" max="90" placeholder="% off" aria-label="Discount percent 折扣百分比" data-s="'+
-      i.id+
-      //'">';
-      '"><button type="button" class="add" data-setsale="'+
-      i.id+
-      '">Set sale<span class="zh">设置促销</span></button></div></div></article>';
 
-      //<button type="button" class="add" data-setsale="'+
-      //i.id+
-      //'">Set sale<span class="zh">设置促销</span></button></div></div></article>';
-  }).join(""):(q?'<div class="empty">Click to show history.</div>':'<div class="empty">Click to show history.</div>');
-  
-  $("bagBtn").innerHTML="Bag ("+bag.length+')<span class="zh">购物袋（'+bag.length+"）</span>";
-}
 function renderBag(){
   $("bagList").innerHTML=bag.length?bag.map(function(b,n){return '<div class="line"><span>'+esc(b.name)+(b.zh?'<span class="zh">'+esc(b.zh)+'</span>':'')+'</span><span style="text-align:right">'+money(b.price)+'<span class="zh">'+cny(b.price)+'</span><button type="button" data-rm="'+n+'" aria-label="Remove from bag 移出购物袋">Remove 移除</button></span></div>'}).join(""):'<p class="meta">Your bag is empty.<span class="zh">购物袋是空的。</span></p>';
   var tt=bag.reduce(function(s,b){return s+b.price},0);$("bagTotal").innerHTML=money(tt)+'<span class="zh">'+cny(tt)+"</span>";
 }
 
-$("filters").addEventListener("click",function(e){var cb=e.target.closest("[data-c]"),c=cb?cb.getAttribute("data-c"):null;if(c){filter=c;render()}});
 $("grid").addEventListener("click",function(e){
   var el=function(k){var x=e.target.closest("["+k+"]");return x?x.getAttribute(k):null};
   var a=el("data-add"),d=el("data-del"),ss=el("data-setsale");
@@ -533,16 +544,18 @@ $("hgrid").addEventListener("click",function(e){
   hrender()
 
 });
-$("search").addEventListener("input",function(e){q=e.target.value.trim();render()});
 $("bagBtn").onclick=function(){renderBag();$("bagDlg").showModal()};
-$("adminportal").onclick=function(){renderBag();$("adminlog").showModal()};
-$("openhistory").onclick=function(){
-  renderBag();
-  hitems = [];
-  hloadData();
-  $("historylog").showModal();
-  hrender();
+$("homebtn").onclick=function(){
+  window.location.href = "./index.html";
 };
+$("starbtn").onclick=function(){
+  window.location.href = "./fivestar.html";
+};
+$("abtbtn").onclick=function(){
+  window.location.href = "./about.html";
+};
+$("adminportal").onclick=function(){renderBag();$("adminlog").showModal()};
+
 // $("adminportal").addEventListener("mouseenter", () => {
 //   width:'1000px';
 // });
@@ -559,50 +572,6 @@ $("clearBag").onclick=function(){bag=[];save("loom-bag",bag);
 renderBag();render()};
 $("bagList").addEventListener("click",function(e){var n=e.target.getAttribute("data-rm");if(n!==null){bag.splice(+n,1);save("loom-bag",bag);renderBag();render()}});
 
-$("photo").addEventListener("change",function(e){
-  var f=e.target.files[0];photoData="";if(!f)return;
-  var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){
-    var s=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement("canvas");
-    c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-    console.log(f)
-    bunkid= nextId++
-    writeBucket(f, bunkid)
-    loadBucket(bunkid)
-    .then((result) => {
-      photoData=result; // Direct access to the fulfilled value
-    })
-    .catch((error) => {
-      console.error(error); // Handles rejected promises
-    });
-    console.log(loadBucket(bunkid))
-  }
-    console.log(photoData)
-
-//    photoData=c.toDataURL("image/jpeg",.78)};
-    im.src=r.result};r.readAsDataURL(f);
-});
-
-$("addItem").onclick=function(){
-  var name=$("name").value.trim(),price=parseFloat($("price").value);
-  if(!name){$("err").innerHTML="Enter an item.<span class=\"zh\">请输入商品。</span>";$("name").focus();return}
-  if(isNaN(price)||price<0){$("err").innerHTML="Enter a price of $0 or more.<span class=\"zh\">请输入不小于 $0 的价格。</span>";$("price").focus();return}
-  $("err").textContent="";
-  var sz=Array.prototype.map.call(document.querySelectorAll("#sizes input:checked"),function(x){return x.value});
-  var newnewid=nextId++
-
-
-
-  newnewid = JSON.stringify(newnewid).slice(6)
-  console.log(photoData)
-  newnewid = parseInt(newnewid,10)
-  console.log({id:newnewid,name:name,zh:$("zhname").value.trim(),sale:Math.min(90,Math.max(0,parseFloat($("disc").value)||0)),price:price,cat:$("cat").value,sizes:sz,color:$("color").value,photo:photoData})
-  items.unshift({id:newnewid,name:name,zh:$("zhname").value.trim(),sale:Math.min(90,Math.max(0,parseFloat($("disc").value)||0)),price:price,cat:$("cat").value,sizes:sz,color:$("color").value,photo:photoData});
-  writeData({id:newnewid,name:name,zh:$("zhname").value.trim(),sale:Math.min(90,Math.max(0,parseFloat($("disc").value)||0)),price:price,cat:$("cat").value,sizes:sz,color:$("color").value,photo:photoData},newnewid)
-  //  save("loom-items",items);
-  $("name").value="";$("zhname").value="";$("disc").value="";$("price").value="";$("photo").value="";photoData="";
-  document.querySelectorAll("#sizes input").forEach(function(x){x.checked=false});
-  filter="All";q="";$("search").value="";render();toast("“"+name+"” added to the shop","“"+(items[0].zh||name)+"”已上架");
-};
 $("verify").onclick=function(){
   $("adminlog").close()
   var key=$("key").value,val=$("val").value;
