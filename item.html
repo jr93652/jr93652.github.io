@@ -26,7 +26,7 @@ h13{font-family:"Bricolage Grotesque","PingFang SC","Microsoft YaHei","Noto Sans
 /*canvas{height:50px;width:50px;border-radius: 1px; border-color: var(--line);background-color: var(--bg);}
 */
 article{border:2px solid #333333;color:var(--ink)}
-.tingus{background-color: var(--surface);margin-top:30px;gap:8px;text-align:center;display:grid;justify-content:center;width:90vw;height: fit-content;border-radius: 20px;border:2px solid var(--line);color:var(--ink)}
+.tingus{background-color: var(--surface);margin-top:30px;gap:8px;text-align:center;display:grid;justify-content:center;width:90vw;height:70vh;border-radius: 20px;border:2px solid var(--line);color:var(--ink)}
 
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -108,15 +108,15 @@ input[type=file]{font-size:.85rem;width:100%}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,0.5fr));gap:18px;overflow-x: hidden; overflow-y: auto;}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,0.5fr));gap:18px;overflow-x: hidden; overflow-y: auto;}
 
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column}
+.card{height:inherit;margin-bottom: 10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column}
 .thumb{display:flex;align-items:flex-end;padding:12px;background-size:cover;background-position:center;position:relative}
 .thumb b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem;color:#fff;mix-blend-mode:difference;letter-spacing:-.02em}
 .del{position:absolute;top:8px;right:8px;border:0;border-radius:50%;width:30px;height:30px;background:var(--surface);cursor:pointer;font-size:1rem;line-height:1}
 .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .info h3{font-size:1.1rem}
-.meta{color:var(--muted);font-size:.85rem}
-.price{font-weight:700;margin-top:auto;padding-top:6px}
-.add{margin-top:8px;padding:9px;border:1px solid var(--ink);background:transparent;border-radius:8px;font-weight:700;cursor:pointer}
+.meta{color:var(--muted);font-size:25px}
+.price{font-weight:700;margin-top:auto;padding-top:6px;font-size:25px}
+.add{height:inherit;margin-top:0px;padding:9px;border:1px solid var(--ink);background:transparent;border-radius:8px;font-weight:700;cursor:pointer}
 .add:hover{background:var(--ink);color:var(--bg)}
 .search input{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);margin-bottom:12px}
 .badge{aspect-ratio: 12/4;width:minmax(20% 20px);background:var(--danger);color:var(--bg);font-weight:700;font-size:.85rem;padding:3px 10px;border-radius:999px}
@@ -201,13 +201,20 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       <article class="card">  
         <img class = "thumb"style="grid-column: 1;" id="itemimg">
       </article>
-      <grid style="grid-column:2;display:grid;justify-items: start; grid-template-rows: 15% 10% 10%;">
-        <span style="font-size: 30px;margin-bottom: 20px;" id="mainline" style="height:min-content">About us</span>
+      <grid style="align-items:center;grid-column:2;display:grid;justify-items: start; grid-template-rows: 10% 7% 10% 10% 10% 35% 15%;">
+        <span style="font-size: 30px;margin-bottom: 0px;" id="mainline" style="height:min-content">About us</span>
+        <span style="font-size: 25px;margin-bottom: 0px;" id="secline" style="height:min-content">About us</span>
+        
         <span class="badge" id="bad" style="display:block;height:min-content"></span>
 
         <span style="height:max-content" id="pri"></span>        
+        <span class="meta" id="met"></span>
         <span style="height:min-content"></span>
-        <button class="add" type="button" data-add="" id="addto">Add to bag<span class="zh">
+        <div style="gap:8px;width:90%;justify-content: space-between;justify-items: stretch;display:grid;grid-template-columns: 50% 50%;">
+        <button class="add" type="button" data-add="" id="addto">Add to bag<span class="zh">加入购物袋</span></button>
+        <button class="add" type="button" data-add="" id="addto2">Buy Now<span class="zh">现在买</span></button>
+        </div>
+        </span>
       </grid>
     </grid>
     
@@ -259,7 +266,7 @@ Not a real storefront.
 
 <script>
 (function(){
-var CATS=["All","Tops","Bottoms","Outerwear","Shoes","Accessories"], SIZES=["XS","S","M","L","XL","One size"],ZC={All:"全部",Tops:"上衣",Bottoms:"裤装",Outerwear:"外套",Shoes:"鞋履",Accessories:"配饰"},RATE=6.67;
+var CATS=["All","Tops","Bottoms","Outerwear","Shoes","Accessories"], SIZES=["XS","S","M","L","XL","One size"],ZC={All:"全部",Tops:"上衣",Bottoms:"裤装",Outerwear:"外套",Shoes:"鞋履",Accessories:"配饰"},RATE=6.67,SCZC={XS:"特小号",S:"小号",M:"中号",L:"大号",XL:"特大号"};
 
 var page = {};
 var seed=[
@@ -491,8 +498,15 @@ function render(){
 //       i.id+
 //       '">Set sale<span class="zh">设置促销</span></button></div></div></article>';
 //   }).join(""):(q?'<div class="empty">No items match “'+esc(q)+'”.<span class="zh">没有找到匹配“'+esc(q)+'”的商品。</span></div>':'<div class="empty">Nothing in '+esc(filter)+' yet. Use the form to add your first item.<span class="zh">“'+ZC[filter]+'”暂无商品，请用表单添加第一件商品。</span></div>');
+    var nsizes = [];
+    for (const ping of page.sizes) {
+        nsizes.push(SCZC[ping])
+    }
     $("addto").setAttribute('data-add', page.id)
     $("pri").innerHTML = priceHtml(page)
+    $("met").innerHTML = page.cat + ' ' + page.sizes + '<span class="zh" id="secmet">'+ ZC[page.cat] + nsizes + '</span>'
+
+    $("secline").innerHTML = page.zh
     $("mainline").innerHTML = page.name
     console.log(page.photo)
     $("itemimg").setAttribute('src', page.photo)
@@ -591,6 +605,16 @@ $("addto").onclick=function(){
     bag.push({name:it.name,zh:it.zh,price:eff(it)});
     save("loom-bag",bag);
     render();toast("Added “"+it.name+"” to your bag","已将“"+(it.zh||it.name)+"”加入购物袋")
+};
+$("addto2").onclick=function(){
+  var a = $("addto").getAttribute('data-add');
+
+    var it=page;
+//    var it = readData(a)
+    bag.push({name:it.name,zh:it.zh,price:eff(it)});
+    save("loom-bag",bag);
+    render();toast("Added “"+it.name+"” to your bag","已将“"+(it.zh||it.name)+"”加入购物袋")
+    renderBag();$("bagDlg").showModal()
 };
 $("homebtn").onclick=function(){
   window.location.href = "./index.html";
