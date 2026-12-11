@@ -110,7 +110,7 @@ input[type=file]{font-size:.85rem;width:100%}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,0.5fr));gap:18px;overflow-x: hidden; overflow-y: auto;}
 
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column}
-.thumb{aspect-ratio:4/5;display:flex;align-items:flex-end;padding:12px;background-size:cover;background-position:center;position:relative}
+.thumb{aspect-ratio:4/5;display:flex;align-items:flex-end;padding:12px;background-size:cover;background-position:center;position:relative;cursor:pointer}
 .thumb b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.6rem;color:#fff;mix-blend-mode:difference;letter-spacing:-.02em}
 .del{position:absolute;top:8px;right:8px;border:0;border-radius:50%;width:30px;height:30px;background:var(--surface);cursor:pointer;font-size:1rem;line-height:1}
 .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
@@ -491,7 +491,7 @@ function render(){
   $("grid").innerHTML=""
   $("grid").innerHTML=list.length?list.map(function(i){
     var bg=i.photo?'background-image:url('+i.photo+')':'background:'+esc(i.color);
-    return '<article class="card"><div class="thumb" style="'+bg+'">'+(i.photo?'':'<b>'+esc(i.name.charAt(0).toUpperCase())+'</b>')+
+    return '<article class="card"><div class="thumb" id="thimb" data-add= "'+ i.id +'"style="'+bg+'">'+(i.photo?'':'<b>'+esc(i.name.charAt(0).toUpperCase())+'</b>')+
       (i.sale?'<span class="badge">-'+i.sale+'%</span>':'')+
       buddy+
 //      'identified === 0 ? <button class="del" type="button" style="display:none" id="deletionbutton" data-del=" : <button class="del" type="button" style="display:inline" id="deletionbutton" data-del="'+
@@ -565,7 +565,7 @@ $("grid").addEventListener("click",function(e){
 
     var it=items.find(function(i){return i.id==a});
 //    var it = readData(a)
-
+    sendto(a)
     bag.push({name:it.name,zh:it.zh,price:eff(it)});
     save("loom-bag",bag);
     render();toast("Added “"+it.name+"” to your bag","已将“"+(it.zh||it.name)+"”加入购物袋")}
@@ -608,6 +608,13 @@ $("starbtn").onclick=function(){
 $("abtbtn").onclick=function(){
   window.location.href = "./about.html";
 };
+function sendto(a){
+  localStorage.setItem("page",a)
+  window.location.href = "./item.html";
+}
+// $("thimb").onclick=function(){
+
+// };
 $("adminportal").onclick=function(){renderBag();$("adminlog").showModal()};
 $("openhistory").onclick=function(){
   renderBag();
