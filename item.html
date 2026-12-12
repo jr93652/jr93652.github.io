@@ -16,6 +16,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.5}
 .zh{display:block;font-size:.82em;font-weight:400;letter-spacing:0;opacity:.72}
+.zh2{justify-self:start;display:block;font-size:.82em;font-weight:400;letter-spacing:0;opacity:.72}
 .zh[aria-pressed=true]{display:block;font-size:.82em;font-weight:700;letter-spacing:0;opacity:.72}
 
 .sub{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(0.1em,0.1em,0.1em);font-weight:500;color:var(--muted);margin-top:0px}
@@ -27,6 +28,7 @@ h13{font-family:"Bricolage Grotesque","PingFang SC","Microsoft YaHei","Noto Sans
 */
 article{border:2px solid #333333;color:var(--ink)}
 .tingus{background-color: var(--surface);margin-top:30px;gap:8px;text-align:center;display:grid;justify-content:center;width:90vw;height:70vh;border-radius: 20px;border:2px solid var(--line);color:var(--ink)}
+.desc{display: inline;text-indent: 2em;text-align: left;}
 
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -114,12 +116,12 @@ input[type=file]{font-size:.85rem;width:100%}
 .del{position:absolute;top:8px;right:8px;border:0;border-radius:50%;width:30px;height:30px;background:var(--surface);cursor:pointer;font-size:1rem;line-height:1}
 .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .info h3{font-size:1.1rem}
-.meta{color:var(--muted);font-size:25px}
-.price{font-weight:700;margin-top:auto;padding-top:6px;font-size:25px}
-.add{height:inherit;margin-top:0px;padding:9px;border:1px solid var(--ink);background:transparent;border-radius:8px;font-weight:700;cursor:pointer}
+.meta{color:var(--muted);font-size:18px}
+.price{font-weight:700;margin-top:auto;padding-top:6px;font-size:18px}
+.add{width:48%;height:inherit;margin-top:0px;padding:9px;border:1px solid var(--ink);background:transparent;border-radius:8px;font-weight:700;cursor:pointer}
 .add:hover{background:var(--ink);color:var(--bg)}
 .search input{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);margin-bottom:12px}
-.badge{aspect-ratio: 12/4;width:minmax(20% 20px);background:var(--danger);color:var(--bg);font-weight:700;font-size:.85rem;padding:3px 10px;border-radius:999px}
+.badge{min-height:100%;max-height: 25px;aspect-ratio:8/4;min-width:20%;max-width: 50px;background:var(--danger);color:var(--bg);font-weight:700;font-size:.85rem;padding:3px 10px;border-radius:999px}
 .old{opacity:.6;font-weight:400}
 .saleRow{display:flex;gap:6px;margin-top:8px}
 .saleRow input{width:70px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
@@ -201,20 +203,26 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       <article class="card">  
         <img class = "thumb"style="grid-column: 1;" id="itemimg">
       </article>
-      <grid style="align-items:center;grid-column:2;display:grid;justify-items: start; grid-template-rows: 10% 7% 10% 10% 10% 35% 15%;">
-        <span style="font-size: 30px;margin-bottom: 0px;" id="mainline" style="height:min-content">About us</span>
-        <span style="font-size: 25px;margin-bottom: 0px;" id="secline" style="height:min-content">About us</span>
-        
-        <span class="badge" id="bad" style="display:block;height:min-content"></span>
+      <grid style="align-items:center;grid-column:2;display:grid;justify-items:auto;align-content: space-between; grid-auto-rows: min-content;">
+        <div style="justify-items:start;align-items:center;display:grid; grid-auto-rows: min-content;">
 
-        <span style="height:max-content" id="pri"></span>        
-        <span class="meta" id="met"></span>
-        <span style="height:min-content"></span>
-        <div style="gap:8px;width:90%;justify-content: space-between;justify-items: stretch;display:grid;grid-template-columns: 50% 50%;">
-        <button class="add" type="button" data-add="" id="addto">Add to bag<span class="zh">加入购物袋</span></button>
-        <button class="add" type="button" data-add="" id="addto2">Buy Now<span class="zh">现在买</span></button>
+          <span style="font-size: 30px;margin-bottom: 0px;" id="mainline" style="height:min-content">About us</span>
+          <span style="font-size: 25px;margin-bottom: 0px;" id="secline" style="height:min-content">About us</span>
+          
+          <span class="" id="bad" style="display:block;height:min-content"></span>
+
+          <span style="display:inline" id="pri"></span>        
+          <span class="meta" id="met"></span>
+          <p7 style="align-self: start;" class="desc" id="desc">desc</p7>
+          <p7 style="align-self: start;" class="desc" id="desc2">desc</p7>
+          <div style="gap:8px;width:90%;justify-content: space-between;justify-items: stretch;display:grid;grid-template-columns: 50% 50%;"></div>
         </div>
-        </span>
+
+
+        <div style="width:40vw">
+          <button class="add" type="button" data-add="" id="addto">Add to bag<span class="zh">加入购物袋</span></button>
+          <button class="add" type="button" data-add="" id="addto2">Buy Now<span class="zh">现在买</span></button>
+        </div>
       </grid>
     </grid>
     
@@ -459,7 +467,7 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){toast(
 var $=function(id){return document.getElementById(id)};
 function money(n){return "$"+Number(n).toFixed(2)}
 function eff(i){return i.sale?i.price*(1-i.sale/100):i.price}
-function priceHtml(i){return i.sale?'<span class="price"><s class="old">'+money(i.price)+"</s> "+money(eff(i))+'<span class="zh"><s class="old">'+cny(i.price)+"</s> "+cny(eff(i))+"</span></span>":'<span class="price">'+money(i.price)+'<span class="zh">'+cny(i.price)+"</span></span>"}
+function priceHtml(i){return i.sale?'<span class="price"><s class="old">'+money(i.price)+"</s> "+money(eff(i))+'<span class="zh2"><s class="old">'+cny(i.price)+"</s> "+cny(eff(i))+"</span></span>":'<span class="price">'+money(i.price)+'<span class="zh">'+cny(i.price)+"</span></span>"}
 function cny(n){return "¥"+(Number(n)*RATE).toFixed(2)}
 function zs(a){return a.map(function(x){return x==="One size"?"均码":x}).join(", ")}
 function toast(m,z){var t=$("toast");t.innerHTML=esc(m)+(z?'<span class="zh">'+esc(z)+"</span>":"");t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("on")},2000)}
@@ -504,13 +512,15 @@ function render(){
     }
     $("addto").setAttribute('data-add', page.id)
     $("pri").innerHTML = priceHtml(page)
-    $("met").innerHTML = page.cat + ' ' + page.sizes + '<span class="zh" id="secmet">'+ ZC[page.cat] + nsizes + '</span>'
-
+    $("met").innerHTML = page.cat + ' ' + page.sizes + '<span class="zh2" id="secmet">'+ ZC[page.cat] +' '+ nsizes + '</span>'
+    $("desc").innerHTML = page.d
+    $("desc2").innerHTML = page.z
     $("secline").innerHTML = page.zh
     $("mainline").innerHTML = page.name
     console.log(page.photo)
     $("itemimg").setAttribute('src', page.photo)
     $("bad").innerHTML = page.sale?page.sale+'%':''
+    $("bad").classList.add(page.sale?"badge":'')
     $("bad").style.setProperty('padding', page.sale?'3px 10px' : '0px')
    $("spanspan").innerHTML="Bag ("+bag.length+')<span class="zh">购物袋（'+bag.length+"）</span>";
 }

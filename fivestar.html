@@ -502,9 +502,10 @@ function render(){
       '<span class="zh">'+ZC[i.cat]+' · '+zs(i.sizes.length?i.sizes:["One size"])+
       '</span></span>'+
       priceHtml(i)+
-      '<button class="add" type="button" data-add="'+
-      i.id+
-      '">Add to bag<span class="zh">加入购物袋</span></button><div class="saleRow" id = "salerow" style="display:none"><input type="number" min="0" max="90" placeholder="% off" aria-label="Discount percent 折扣百分比" data-s="' +
+//      '<button class="add" type="button" data-add="'+
+//      i.id+
+//      '">Add to bag<span class="zh">加入购物袋</span></button>'
+      '<div class="saleRow" id = "salerow" style="display:none"><input type="number" min="0" max="90" placeholder="% off" aria-label="Discount percent 折扣百分比" data-s="' +
 //      '">Add to bag<span class="zh">加入购物袋</span></button><div class="saleRow" id = "salerow" style="display:none"><input type="number" min="0" max="90" placeholder="% off" aria-label="Discount percent 折扣百分比" data-s="'+
       i.id+
       '"><button type="button" class="add" data-setsale="'+
@@ -566,9 +567,10 @@ $("grid").addEventListener("click",function(e){
     var it=items.find(function(i){return i.id==a});
 //    var it = readData(a)
     sendto(a)
-    bag.push({name:it.name,zh:it.zh,price:eff(it)});
-    save("loom-bag",bag);
-    render();toast("Added “"+it.name+"” to your bag","已将“"+(it.zh||it.name)+"”加入购物袋")}
+//    bag.push({name:it.name,zh:it.zh,price:eff(it)});
+//    save("loom-bag",bag);
+//    render();toast("Added “"+it.name+"” to your bag","已将“"+(it.zh||it.name)+"”加入购物袋")
+  }
   if(d){
 
   deleteData(d)
