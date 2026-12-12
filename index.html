@@ -122,6 +122,8 @@ input[type=file]{font-size:.85rem;width:100%}
 .card7{height:250px;width:200px;background:linear-gradient(30deg, #bc2c08, #19760b);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column}
 .card8{height:250px;width:200px;background:linear-gradient(30deg, #9d2000 20%, #dc6363);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column}
 .card9{height:250px;width:200px;background:linear-gradient(30deg, #000000 20%, #757474);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column}
+.card10{height:250px;width:200px;background:linear-gradient(30deg, #5b00d3 10%, #eff800);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column}
+.card11{height:250px;width:200px;background:linear-gradient(30deg, #3c3696 40%, #9b6425 80%);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column}
 
 
 .card2{gap:40px;rotate:45deg;height:450px;width:300px;border-radius:14px;display:flex;flex-direction:column}
@@ -281,6 +283,22 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
           <grid class="play-slide, card2" id="bard">
             <img class="card3" src="https://zlgsxrexuorivbctpbfi.supabase.co/storage/v1/object/public/images/1796845998084" width="110px">
             <img class="card3" src="https://zlgsxrexuorivbctpbfi.supabase.co/storage/v1/object/public/images/1796673618132" width="110px">
+          </grid>
+        </article>
+        <article class="card10 rodda" style="overflow:hidden;cursor:pointer" id="q4" data-add="3563425">
+          <span style="color:var(--surface);z-index: 3;font-weight: 500; padding:8px">Lebron<span style="display:block;color:var(--line);z-index: 3;font-weight: 500; padding:0px;font-size: 0.75em;">勒布朗</span></span>
+
+          <grid class="play-slide, card2" id="bard">
+            <img class="card3" src="https://zlgsxrexuorivbctpbfi.supabase.co/storage/v1/object/public/images/1796933563424" width="110px">
+            <img class="card3" src="https://zlgsxrexuorivbctpbfi.supabase.co/storage/v1/object/public/images/1796932981400" width="110px">
+          </grid>
+        </article>
+        <article class="card11 rodda" style="overflow:hidden;cursor:pointer" id="q5" data-add="3563425">
+          <span style="color:var(--surface);z-index: 3;font-weight: 500; padding:8px">Cowboy<span style="display:block;color:var(--line);z-index: 3;font-weight: 500; padding:0px;font-size: 0.75em;">牛仔</span></span>
+
+          <grid class="play-slide, card2" id="bard">
+            <img class="card3" src="https://zlgsxrexuorivbctpbfi.supabase.co/storage/v1/object/public/images/1796762216141" width="110px">
+            <img class="card3" src="https://zlgsxrexuorivbctpbfi.supabase.co/storage/v1/object/public/images/1796846117705" width="110px">
           </grid>
         </article>
       </grid>
@@ -682,13 +700,16 @@ const intervalId = setInterval(() => {
     $("q1").setAttribute("data-add",2700751)
     $("q2").setAttribute("data-add",3563427)
     $("q3").setAttribute("data-add",3618133)
-
+    $("q4").setAttribute("data-add",2981401)
+    $("q5").setAttribute("data-add",6117706)
     console.log("1")
   } else if (yes == 2){
     anim()
     $("q1").setAttribute("data-add",5925227)
     $("q2").setAttribute("data-add",2981397)
     $("q3").setAttribute("data-add",5998085)
+    $("q4").setAttribute("data-add",3563425)
+    $("q5").setAttribute("data-add",2216142)
     console.log("2")
   }
   yes = yes == 3 ? 0 : yes += 1
